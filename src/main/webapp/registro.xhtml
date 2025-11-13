@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<h:head>
+    <title>Registro de Usuario</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 10px 10px 25px rgba(0,0,0,0.1),
+                        -10px -10px 25px rgba(255,255,255,0.9);
+            width: 420px;
+            padding: 40px 45px;
+            text-align: center;
+        }
+
+        .register-card h2 {
+            margin-bottom: 25px;
+            color: #007acc;
+            font-size: 1.8em;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 12px;
+            background: #f0f0f3;
+            box-shadow: inset 4px 4px 8px #d1d1d4,
+                        inset -4px -4px 8px #ffffff;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .input-group input:focus {
+            box-shadow: inset 3px 3px 5px #bdbdbd,
+                        inset -3px -3px 5px #ffffff;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #00bcd4, #2196f3);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(33, 150, 243, 0.4);
+        }
+
+        .link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #00796b;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .link:hover {
+            color: #004d40;
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            margin-top: 10px;
+            color: #e53935;
+            font-weight: 600;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="register-card">
+        <h:form id="registroForm">
+            <h2>📝 Crear Usuario</h2>
+
+            <div class="input-group">
+                <label for="usuarioReg">Usuario</label>
+                <h:inputText id="usuarioReg" value="#{loginBean.usuarioReg}" required="true" />
+            </div>
+
+            <div class="input-group">
+                <label for="contrasenaReg">Contraseña</label>
+                <h:inputSecret id="contrasenaReg" value="#{loginBean.contrasenaReg}" required="true" />
+            </div>
+
+            <div class="input-group">
+                <label for="nombre">Nombre</label>
+                <h:inputText id="nombre" value="#{loginBean.nombre}" />
+            </div>
+
+            <div class="input-group">
+                <label for="telefono">Teléfono</label>
+                <h:inputText id="telefono" value="#{loginBean.telefono}" />
+            </div>
+
+            <div class="input-group">
+                <label for="direccion">Dirección</label>
+                <h:inputText id="direccion" value="#{loginBean.direccion}" />
+            </div>
+
+            <h:commandButton value="Crear Usuario"
+                             action="#{loginBean.crearUsuario}"
+                             styleClass="register-btn" />
+
+            <h:outputLink value="login.xhtml" styleClass="link"> Volver a iniciar sesión</h:outputLink>
+
+            <h:messages globalOnly="true" styleClass="error-msg" />
+        </h:form>
+    </div>
+</h:body>
+</html>

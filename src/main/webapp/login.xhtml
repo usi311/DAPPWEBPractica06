@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+    <!-- Redirige si ya hay un usuario autenticado -->
+    <f:viewAction action="#{loginBean.redirigirSiYaAutenticado}"/>
+</f:metadata>
+
+<h:head>
+    <title>Iniciar Sesión</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: radial-gradient(circle at top left, #0d47a1, #000000);
+            color: #f5f5f5;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            background: rgba(30, 30, 30, 0.95);
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            width: 360px;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            color: #90caf9;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #b0bec5;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #212121;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            box-shadow: inset 0 0 4px rgba(0,0,0,0.4);
+        }
+
+        .input-group input:focus {
+            border: 1px solid #42a5f5;
+            box-shadow: 0 0 5px #42a5f5;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(90deg, #42a5f5, #1e88e5);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(90deg, #64b5f6, #2196f3);
+        }
+
+        .register-link {
+            display: block;
+            margin-top: 18px;
+            color: #81d4fa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .register-link:hover {
+            color: #29b6f6;
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            color: #ef5350;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="login-box">
+        <h:form id="loginForm">
+            <h2><i class="pi pi-lock" style="margin-right:6px;"></i>Inicio de Sesión</h2>
+
+            <div class="input-group">
+                <label for="usuarioLogin">Usuario</label>
+                <h:inputText id="usuarioLogin"
+                             value="#{loginBean.usuarioLogin}"
+                             required="true"
+                             label="Usuario" />
+            </div>
+
+            <div class="input-group">
+                <label for="contrasenaLogin">Contraseña</label>
+                <h:inputSecret id="contrasenaLogin"
+                               value="#{loginBean.contrasenaLogin}"
+                               required="true"
+                               label="Contraseña" />
+            </div>
+
+            <h:commandButton value="Entrar"
+                             action="#{loginBean.iniciarSesion}"
+                             styleClass="login-btn" />
+
+            <h:outputLink value="registro.xhtml" styleClass="register-link">📝 Crear una cuenta nueva</h:outputLink>
+
+            <h:messages globalOnly="true" styleClass="error-msg" />
+        </h:form>
+    </div>
+</h:body>
+</html>
